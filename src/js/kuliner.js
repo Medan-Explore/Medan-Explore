@@ -36,14 +36,14 @@ const updateCulinaryList = () => {
       activeCulinaryCategory === "Semua" ||
       place.sub_category === activeCulinaryCategory;
     const searchableText =
-      `${place.name} ${place.address} ${place.description}`.toLocaleLowerCase("id");
+      `${place.name} ${place.address} ${place.description}`.toLocaleLowerCase(
+        "id",
+      );
     return matchesCategory && searchableText.includes(query);
   });
 
   culinaryGrid.innerHTML = matches
-    .map((place) =>
-      renderCulinaryCard(place, culinaryPlaces.indexOf(place)),
-    )
+    .map((place) => renderCulinaryCard(place, culinaryPlaces.indexOf(place)))
     .join("");
   culinaryCount.textContent = `${matches.length} dari ${culinaryPlaces.length} kuliner`;
   culinaryEmpty.classList.toggle("hidden", matches.length > 0);
@@ -69,9 +69,9 @@ culinaryFilters.forEach((button) => {
 
 culinarySearch.addEventListener("input", updateCulinaryList);
 
-loadData()
-  .then((data) => {
-    culinaryPlaces = data.destinations.filter((d) => d.category_id === 4);
+apiGet("/destinations?category_id=4")
+  .then((rows) => {
+    culinaryPlaces = rows;
     updateCulinaryList();
   })
   .catch((err) => {

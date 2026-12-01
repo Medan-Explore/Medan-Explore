@@ -4,7 +4,7 @@ const badgeStyles = {
   "Wisata Sejarah": "bg-amber-100 text-amber-800",
   "Wisata Alam": "bg-emerald-100 text-emerald-800",
   Rekreasi: "bg-blue-100 text-blue-800",
-  Kuliner: "bg-orange-100 text-orange-800"
+  Kuliner: "bg-orange-100 text-orange-800",
 };
 
 const grid = document.getElementById("galleryGrid");
@@ -158,14 +158,14 @@ document.addEventListener("keydown", (e) => {
 });
 
 setActiveButton("All");
-loadData()
-  .then((data) => {
-    photos = data.destinations.map((d) => ({
-      src: d.image,
-      title: d.name,
-      category: categoryName(data, d.category_id),
-      source: d.image_source,
-      desc: d.description,
+apiGet("/gallery")
+  .then((rows) => {
+    photos = rows.map((g) => ({
+      src: resolveImage(g.image),
+      title: g.title,
+      category: g.category_name,
+      source: g.image_source,
+      desc: g.description || "",
     }));
     applyFilters();
   })
