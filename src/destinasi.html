@@ -110,42 +110,66 @@
     </section>
 
     <!-- FILTER & SEARCH BAR -->
-    <section class="max-w-7xl mx-auto px-6 pt-8 pb-4">
+    <section class="mx-auto w-full max-w-6xl px-4 pt-8 pb-4 sm:px-6">
       <div
-        class="flex flex-col md:flex-row justify-between items-center gap-4 bg-white p-4 rounded-xl shadow-sm border"
+        class="mt-5 flex flex-col gap-3 rounded-xl border bg-white p-3 shadow-sm sm:mt-6 sm:gap-4 sm:p-4 md:flex-row md:items-center md:justify-start xl:justify-between"
       >
-        <!-- Search Input -->
-        <div class="w-full md:w-1/3">
-          <input
-            type="text"
-            id="searchInput"
-            placeholder="Cari destinasi wisata..."
-            class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1b3e2b]"
-          />
+        <div class="flex w-full items-center gap-2 md:contents">
+          <div class="min-w-0 flex-1 md:w-1/3 md:flex-none">
+            <input
+              type="search"
+              id="searchInput"
+              aria-label="Cari nama, lokasi, atau deskripsi destinasi"
+              placeholder="Cari destinasi wisata..."
+              class="min-h-11 w-full rounded-lg border px-4 py-2 focus:ring-2 focus:ring-[#1b3e2b] focus:outline-none"
+              autocomplete="off"
+            />
+          </div>
+          <div class="relative shrink-0 md:hidden">
+            <button id="mobile-filter-toggle" type="button" class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-stone-300 bg-white px-3 text-sm font-semibold text-green-950 transition hover:bg-stone-50" aria-label="Filter kategori, aktif: Semua" aria-expanded="false" aria-controls="mobile-filter-menu">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 5h16M7 12h10m-7 7h4" />
+              </svg>
+              <span>Filter</span>
+            </button>
+            <div id="mobile-filter-menu" class="absolute top-full right-0 z-30 mt-2 hidden w-48 rounded-lg border border-stone-200 bg-white p-2 shadow-lg" role="group" aria-label="Filter kategori destinasi">
+              <button type="button" data-category="All" aria-pressed="true" class="filter-btn active min-h-11 w-full rounded-md bg-[#1b3e2b] px-3 py-2 text-left text-sm font-medium text-white transition">Semua</button>
+              <button type="button" data-category="Wisata Sejarah" aria-pressed="false" class="filter-btn min-h-11 w-full rounded-md bg-gray-100 px-3 py-2 text-left text-sm font-medium text-gray-700 transition hover:bg-gray-200">Wisata Sejarah</button>
+              <button type="button" data-category="Wisata Alam" aria-pressed="false" class="filter-btn min-h-11 w-full rounded-md bg-gray-100 px-3 py-2 text-left text-sm font-medium text-gray-700 transition hover:bg-gray-200">Wisata Alam</button>
+              <button type="button" data-category="Rekreasi" aria-pressed="false" class="filter-btn min-h-11 w-full rounded-md bg-gray-100 px-3 py-2 text-left text-sm font-medium text-gray-700 transition hover:bg-gray-200">Rekreasi</button>
+            </div>
+          </div>
         </div>
-        <!-- Filter Buttons -->
-        <div class="flex flex-wrap gap-2 w-full md:w-auto justify-center">
+        <div class="hidden w-auto flex-wrap justify-end gap-2 md:flex" role="group" aria-label="Filter kategori destinasi">
           <button
-            onclick="filterCategory('All')"
-            class="filter-btn active bg-[#1b3e2b] text-white px-4 py-2 rounded-lg text-sm font-medium transition"
+            type="button"
+            data-category="All"
+            aria-pressed="true"
+            class="filter-btn active min-h-11 whitespace-nowrap rounded-lg bg-[#1b3e2b] px-4 py-2 text-sm font-medium text-white transition"
           >
             Semua
           </button>
           <button
-            onclick="filterCategory('Wisata Sejarah')"
-            class="filter-btn bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium transition"
+            type="button"
+            data-category="Wisata Sejarah"
+            aria-pressed="false"
+            class="filter-btn min-h-11 whitespace-nowrap rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-200"
           >
             Wisata Sejarah
           </button>
           <button
-            onclick="filterCategory('Wisata Alam')"
-            class="filter-btn bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium transition"
+            type="button"
+            data-category="Wisata Alam"
+            aria-pressed="false"
+            class="filter-btn min-h-11 whitespace-nowrap rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-200"
           >
             Wisata Alam
           </button>
           <button
-            onclick="filterCategory('Rekreasi')"
-            class="filter-btn bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium transition"
+            type="button"
+            data-category="Rekreasi"
+            aria-pressed="false"
+            class="filter-btn min-h-11 whitespace-nowrap rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-200"
           >
             Rekreasi
           </button>
@@ -154,10 +178,10 @@
     </section>
 
     <!-- DESTINATION GRID -->
-    <section class="max-w-7xl mx-auto px-6 py-8">
+    <section class="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
       <div
         id="destinationGrid"
-        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+        class="mt-6 grid gap-x-6 gap-y-8 sm:mt-8 sm:gap-y-10 sm:grid-cols-2 lg:grid-cols-3"
       ></div>
       <p id="destEmpty" class="hidden py-16 text-center text-gray-500">
         Tidak ada destinasi yang cocok dengan pencarianmu.
@@ -185,52 +209,114 @@
       const grid = document.getElementById("destinationGrid");
       const emptyEl = document.getElementById("destEmpty");
       const filterBtns = document.querySelectorAll(".filter-btn");
+      const mobileFilterToggle = document.getElementById("mobile-filter-toggle");
+      const mobileFilterMenu = document.getElementById("mobile-filter-menu");
 
-      let currentCategory = "All";
+      const activeCategories = new Set();
       let appData = null;
 
       const renderDestCard = (d) => `
-        <div class="dest-card flex h-full flex-col bg-white rounded-2xl overflow-hidden shadow-md border hover:shadow-xl hover:-translate-y-1 transition duration-300">
-          ${imgTag(d, "w-full h-48 object-cover")}
-          <div class="flex flex-1 flex-col p-5">
+        <div class="dest-card group flex flex-col overflow-hidden rounded-2xl border bg-white shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+          <div class="relative aspect-[16/10] overflow-hidden bg-green-950 sm:aspect-[4/3]">
+            ${imgTag(d, "size-full object-cover transition-transform duration-500 group-hover:scale-105")}
+          </div>
+          <div class="flex flex-1 flex-col p-4 sm:p-5">
             <span class="inline-block w-fit bg-amber-100 text-amber-800 text-xs px-2.5 py-1 rounded-full font-semibold mb-2">${escapeHtml(categoryName(appData, d.category_id))}</span>
-            <h3 class="text-xl font-bold text-gray-900 mb-1">${escapeHtml(d.name)}</h3>
+            <h3 class="font-display text-xl font-bold leading-tight text-green-950 sm:text-2xl">${escapeHtml(d.name)}</h3>
             <p class="text-xs text-gray-500 mb-3">📍 ${escapeHtml(d.address)}</p>
             <p class="text-gray-600 text-sm mb-4 flex-1">${escapeHtml(d.description)}</p>
-            <button type="button" data-detail-id="${d.id}" class="w-full cursor-pointer bg-[#1b3e2b] hover:bg-[#122b1e] text-white py-2 rounded-lg text-sm font-medium transition">Lihat Detail</button>
+            <button type="button" data-detail-id="${d.id}" class="min-h-11 w-fit cursor-pointer rounded-lg bg-[#1b3e2b] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#122b1e]">Lihat Detail</button>
           </div>
         </div>`;
 
-      function filterCategory(category) {
-        currentCategory = category;
+      const setMobileFilterMenuOpen = (open) => {
+        mobileFilterMenu.classList.toggle("hidden", !open);
+        mobileFilterToggle.setAttribute("aria-expanded", String(open));
+      };
+
+      function updateFilterCategory(category, button) {
+        if (category === "All") {
+          activeCategories.clear();
+        } else if (activeCategories.has(category)) {
+          activeCategories.delete(category);
+        } else {
+          activeCategories.add(category);
+        }
+
+        const allCategoriesSelected = activeCategories.size === 0;
         filterBtns.forEach((btn) => {
-          const label = btn.textContent.trim();
           const active =
-            label === category || (category === "All" && label === "Semua");
+            btn.dataset.category === "All"
+              ? allCategoriesSelected
+              : activeCategories.has(btn.dataset.category);
+          btn.setAttribute("aria-pressed", String(active));
+          btn.classList.toggle("active", active);
           btn.classList.toggle("bg-[#1b3e2b]", active);
           btn.classList.toggle("text-white", active);
           btn.classList.toggle("bg-gray-100", !active);
           btn.classList.toggle("text-gray-700", !active);
+          btn.classList.toggle("hover:bg-gray-200", !active);
         });
+        const activeLabel = allCategoriesSelected
+          ? "Semua"
+          : [...activeCategories].join(", ");
+        mobileFilterToggle.setAttribute(
+          "aria-label",
+          `Filter kategori, aktif: ${activeLabel}`,
+        );
+        if (category === "All" || !mobileFilterMenu.contains(button)) {
+          setMobileFilterMenuOpen(false);
+        }
         applyFilters();
       }
 
       function applyFilters() {
         if (!appData) return;
-        const term = searchInput.value.trim().toLowerCase();
+        const term = searchInput.value.trim().toLocaleLowerCase("id");
         const matches = appData.destinations.filter((d) => {
           if (d.category_id === 4) return false; // Kuliner punya halaman sendiri
-          const matchesSearch = (d.name + " " + d.address)
-            .toLowerCase()
-            .includes(term);
+          const searchableText = `${d.name} ${d.address} ${d.description || ""}`
+            .toLocaleLowerCase("id");
+          const matchesSearch = searchableText.includes(term);
           const matchesCategory =
-            currentCategory === "All" ||
-            categoryName(appData, d.category_id) === currentCategory;
+            activeCategories.size === 0 ||
+            activeCategories.has(categoryName(appData, d.category_id));
           return matchesSearch && matchesCategory;
         });
         grid.innerHTML = matches.map(renderDestCard).join("");
         emptyEl.classList.toggle("hidden", matches.length > 0);
       }
+
+      filterBtns.forEach((button) => {
+        button.addEventListener("click", () => {
+          updateFilterCategory(button.dataset.category, button);
+        });
+      });
+
+      mobileFilterToggle.addEventListener("click", () => {
+        const isOpen =
+          mobileFilterToggle.getAttribute("aria-expanded") === "true";
+        setMobileFilterMenuOpen(!isOpen);
+      });
+
+      document.addEventListener("click", (event) => {
+        if (
+          !mobileFilterMenu.contains(event.target) &&
+          !mobileFilterToggle.contains(event.target)
+        ) {
+          setMobileFilterMenuOpen(false);
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (
+          event.key === "Escape" &&
+          mobileFilterToggle.getAttribute("aria-expanded") === "true"
+        ) {
+          setMobileFilterMenuOpen(false);
+          mobileFilterToggle.focus();
+        }
+      });
 
       searchInput.addEventListener("input", applyFilters);
 

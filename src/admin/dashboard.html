@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#052e16" />
+    <title>Dashboard Admin | Medan Explore</title>
+    <link rel="icon" type="image/png" href="../images/logo-kita.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Figtree:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="../output.css" rel="stylesheet" />
+  </head>
+  <body class="min-h-screen bg-amber-50 text-stone-900 antialiased">
+    <header class="bg-green-950 text-amber-50">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
+        <a href="../index.html" class="font-display text-xl font-bold text-yellow-500">
+          Medan Explore
+          <span class="ml-2 font-sans text-xs font-medium tracking-widest text-amber-50/70 uppercase">
+            Admin
+          </span>
+        </a>
+        <div class="flex items-center gap-3">
+          <a
+            href="../index.html"
+            class="hidden text-sm font-medium text-amber-50/80 hover:text-yellow-400 sm:inline"
+          >
+            Lihat situs
+          </a>
+          <button
+            id="logout-button"
+            type="button"
+            class="rounded-lg border border-amber-50/30 px-4 py-2 text-sm font-semibold transition hover:border-yellow-400 hover:text-yellow-400"
+          >
+            Keluar
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-12">
+      <div>
+        <p class="text-sm font-semibold tracking-widest text-red-900 uppercase">
+          Ruang pengelola
+        </p>
+        <h1 class="mt-2 font-display text-4xl font-bold text-green-950 sm:text-5xl">
+          Dashboard konten
+        </h1>
+        <p class="mt-3 max-w-2xl text-stone-600">
+          Kelola destinasi, foto galeri, dan pesan dari pengunjung.
+        </p>
+      </div>
+
+      <div id="notice" class="mt-6 hidden rounded-lg px-4 py-3 text-sm" role="status"></div>
+
+      <section class="mt-8 grid gap-4 sm:grid-cols-3" aria-label="Ringkasan konten">
+        <article class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+          <p class="text-sm font-medium text-stone-500">Destinasi</p>
+          <p id="destination-total" class="mt-2 font-display text-3xl font-bold text-green-950">—</p>
+        </article>
+        <article class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+          <p class="text-sm font-medium text-stone-500">Foto galeri</p>
+          <p id="gallery-total" class="mt-2 font-display text-3xl font-bold text-green-950">—</p>
+        </article>
+        <article class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+          <p class="text-sm font-medium text-stone-500">Top destination</p>
+          <p id="featured-total" class="mt-2 font-display text-3xl font-bold text-green-950">—</p>
+        </article>
+      </section>
+
+      <section class="mt-8 overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
+        <div class="border-b border-stone-200 p-4 sm:p-6">
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Bagian dashboard">
+            <button
+              id="destinations-tab"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              class="min-h-11 rounded-lg bg-green-950 px-4 py-2 text-sm font-semibold text-amber-50"
+            >
+              Destinasi
+            </button>
+            <button
+              id="gallery-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              class="min-h-11 rounded-lg bg-stone-100 px-4 py-2 text-sm font-semibold text-stone-700 transition hover:bg-stone-200"
+            >
+              Galeri
+            </button>
+            <button
+              id="messages-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              class="min-h-11 rounded-lg bg-stone-100 px-4 py-2 text-sm font-semibold text-stone-700 transition hover:bg-stone-200"
+            >
+              Pesan masuk
+            </button>
+          </div>
+          <div class="mt-4 rounded-xl border border-stone-200 bg-white p-3 shadow-sm sm:p-4">
+            <div class="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center">
+              <div class="flex min-w-0 items-center gap-2 md:min-w-[16rem] md:flex-[1_1_15rem]">
+                <label id="content-search-label" class="sr-only" for="content-search">Cari konten</label>
+                <input
+                  id="content-search"
+                  type="search"
+                  placeholder="Cari konten..."
+                  aria-label="Cari konten"
+                  autocomplete="off"
+                  class="min-h-11 min-w-0 w-full flex-1 rounded-lg border border-stone-300 px-4 py-2 text-sm outline-none transition focus:border-green-800 focus:ring-2 focus:ring-green-800/15"
+                />
+                <div class="relative shrink-0 md:hidden">
+                  <button
+                    id="mobile-filter-toggle"
+                    type="button"
+                    class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-stone-300 bg-white px-3 text-sm font-semibold text-green-950 transition hover:bg-stone-50"
+                    aria-label="Filter kategori, aktif: Semua"
+                    aria-expanded="false"
+                    aria-controls="mobile-filter-menu"
+                  >
+                    <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 5h16M7 12h10m-7 7h4" />
+                    </svg>
+                    <span>Filter</span>
+                  </button>
+                  <div
+                    id="mobile-filter-menu"
+                    class="absolute top-full right-0 z-30 mt-2 hidden w-52 rounded-lg border border-stone-200 bg-white p-2 shadow-lg"
+                    role="group"
+                    aria-label="Filter kategori konten"
+                  ></div>
+                </div>
+              </div>
+              <div
+                id="category-filter-bar"
+                class="hidden w-auto flex-wrap gap-2 md:flex md:flex-[1_1_auto]"
+                role="group"
+                aria-label="Filter kategori konten"
+              ></div>
+              <button
+                id="add-button"
+                type="button"
+                class="min-h-11 self-end rounded-lg bg-yellow-500 px-4 py-2 text-sm font-bold text-green-950 transition hover:bg-yellow-400 md:ml-auto"
+              >
+                + Tambah destinasi
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <p id="content-count" class="hidden px-4 pt-4 text-sm text-stone-500 sm:px-6" aria-live="polite"></p>
+        <div id="content-loading" class="px-6 py-14 text-center text-stone-500">
+          Memuat...
+        </div>
+        <div id="content-error" class="hidden px-6 py-14 text-center text-red-800" role="alert"></div>
+        <div id="content-empty" class="hidden px-6 py-14 text-center text-stone-500">
+          Belum ada konten yang sesuai.
+        </div>
+        <div id="content-grid" class="grid gap-x-6 gap-y-8 p-4 sm:grid-cols-2 sm:gap-y-10 sm:p-6 xl:grid-cols-3" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <dialog
+      id="editor-dialog"
+      class="m-auto max-h-[90vh] w-[min(42rem,calc(100%-2rem))] overflow-y-auto rounded-2xl bg-white p-0 text-stone-900 shadow-2xl backdrop:bg-green-950/60"
+    >
+      <form id="editor-form" class="p-5 sm:p-7">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <p id="editor-eyebrow" class="text-xs font-bold tracking-widest text-red-900 uppercase">
+              Konten
+            </p>
+            <h2 id="editor-title" class="mt-1 font-display text-3xl font-bold text-green-950">
+              Tambah konten
+            </h2>
+          </div>
+          <button
+            id="close-editor"
+            type="button"
+            class="grid size-10 shrink-0 place-items-center rounded-full bg-stone-100 text-xl text-stone-600 hover:bg-stone-200"
+            aria-label="Tutup form"
+          >
+            &times;
+          </button>
+        </div>
+
+        <fieldset id="destination-fields" class="mt-6 grid gap-4 sm:grid-cols-2">
+          <label class="block sm:col-span-2">
+            <span class="mb-1.5 block text-sm font-semibold">Nama destinasi *</span>
+            <input name="name" required maxlength="150" class="field-input" />
+          </label>
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-semibold">Kategori *</span>
+            <select name="category_id" required class="field-input"></select>
+          </label>
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-semibold">Subkategori</span>
+            <input name="sub_category" maxlength="50" class="field-input" placeholder="Contoh: Mie" />
+          </label>
+          <label class="block sm:col-span-2">
+            <span class="mb-1.5 block text-sm font-semibold">Alamat *</span>
+            <input name="address" required class="field-input" />
+          </label>
+          <label class="block sm:col-span-2">
+            <span class="mb-1.5 block text-sm font-semibold">Deskripsi *</span>
+            <textarea name="description" required rows="3" class="field-input"></textarea>
+          </label>
+          <label class="block sm:col-span-2">
+            <span class="mb-1.5 block text-sm font-semibold">Daftar menu</span>
+            <textarea
+              name="menu_items"
+              rows="3"
+              class="field-input"
+              placeholder="Satu menu per baris"
+            ></textarea>
+          </label>
+          <label class="block sm:col-span-2">
+            <span class="mb-1.5 block text-sm font-semibold">Referensi deskripsi/menu</span>
+            <textarea
+              name="content_sources"
+              rows="2"
+              class="field-input"
+              placeholder="Satu URL sumber per baris"
+            ></textarea>
+          </label>
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-semibold">Jam buka</span>
+            <input name="opening_hours" maxlength="50" class="field-input" placeholder="09:00" />
+          </label>
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-semibold">Jam tutup</span>
+            <input name="closing_hours" maxlength="50" class="field-input" placeholder="17:00" />
+          </label>
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-semibold">Harga tiket</span>
+            <input name="ticket_price" maxlength="100" class="field-input" placeholder="Gratis" />
+          </label>
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-semibold">Sumber gambar</span>
+            <input name="image_source" maxlength="150" class="field-input" />
+          </label>
+          <label class="block sm:col-span-2">
+            <span class="mb-1.5 block text-sm font-semibold">Gambar (JPG, PNG, WEBP) *</span>
+            <input
+              name="image"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              class="field-input file:mr-3 file:rounded-md file:border-0 file:bg-green-950 file:px-3 file:py-2 file:font-semibold file:text-amber-50"
+            />
+            <span class="mt-1 block text-xs text-stone-500">Maksimal 5 MB. Kosongkan saat edit untuk mempertahankan gambar lama.</span>
+          </label>
+          <label class="flex items-center gap-3 sm:col-span-2">
+            <input name="is_top" type="checkbox" class="size-4 accent-green-950" />
+            <span class="text-sm font-medium">Tampilkan sebagai top destination</span>
+          </label>
+        </fieldset>
+
+        <fieldset id="gallery-fields" class="mt-6 hidden grid gap-4 sm:grid-cols-2" disabled>
+          <label class="block sm:col-span-2">
+            <span class="mb-1.5 block text-sm font-semibold">Judul foto *</span>
+            <input name="title" required maxlength="150" class="field-input" />
+          </label>
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-semibold">Kategori *</span>
+            <select name="category_id" required class="field-input"></select>
+          </label>
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-semibold">Terkait destinasi</span>
+            <select name="destination_id" class="field-input"></select>
+          </label>
+          <label class="block sm:col-span-2">
+            <span class="mb-1.5 block text-sm font-semibold">Deskripsi</span>
+            <textarea name="description" rows="3" class="field-input"></textarea>
+          </label>
+          <label class="block sm:col-span-2">
+            <span class="mb-1.5 block text-sm font-semibold">Sumber gambar</span>
+            <input name="image_source" maxlength="150" class="field-input" />
+          </label>
+          <label class="block sm:col-span-2">
+            <span class="mb-1.5 block text-sm font-semibold">Gambar (JPG, PNG, WEBP) *</span>
+            <input
+              name="image"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              class="field-input file:mr-3 file:rounded-md file:border-0 file:bg-green-950 file:px-3 file:py-2 file:font-semibold file:text-amber-50"
+            />
+            <span class="mt-1 block text-xs text-stone-500">Maksimal 5 MB. Kosongkan saat edit untuk mempertahankan gambar lama.</span>
+          </label>
+        </fieldset>
+
+        <div class="mt-7 flex flex-col-reverse gap-3 border-t border-stone-200 pt-5 sm:flex-row sm:justify-end">
+          <button
+            id="cancel-editor"
+            type="button"
+            class="rounded-lg border border-stone-300 px-5 py-2.5 text-sm font-semibold text-stone-700 transition hover:bg-stone-100"
+          >
+            Batal
+          </button>
+          <button
+            id="save-button"
+            type="submit"
+            class="rounded-lg bg-green-950 px-5 py-2.5 text-sm font-bold text-amber-50 transition hover:bg-green-900 disabled:cursor-wait disabled:opacity-60"
+          >
+            Simpan
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <script>
+      const API_BASE = "http://localhost:5000/api";
+      const API_ORIGIN = "http://localhost:5000";
+      const TOKEN_KEY = "medanExploreAdminToken";
+      const FALLBACK_CATEGORIES = [
+        { id: 1, name: "Wisata Sejarah" },
+        { id: 2, name: "Wisata Alam" },
+        { id: 3, name: "Rekreasi" },
+        { id: 4, name: "Kuliner" },
+      ];
+      const fieldClass =
+        "w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-green-800 focus:ring-2 focus:ring-green-800/15";
+      document.querySelectorAll(".field-input").forEach((input) => {
+        input.classList.add(...fieldClass.split(" "));
+      });
+
+      const token = localStorage.getItem(TOKEN_KEY);
+      if (!token) window.location.replace("./login.html");
+
+      const state = {
+        activeType: "destinations",
+        activeCategories: new Set(),
+        editingId: null,
+        destinations: [],
+        gallery: [],
+        messages: [],
+        messagesLoaded: false,
+        categories: FALLBACK_CATEGORIES,
+      };
+      const notice = document.getElementById("notice");
+      const grid = document.getElementById("content-grid");
+      const loading = document.getElementById("content-loading");
+      const errorBox = document.getElementById("content-error");
+      const emptyBox = document.getElementById("content-empty");
+      const count = document.getElementById("content-count");
+      const searchInput = document.getElementById("content-search");
+      const searchLabel = document.getElementById("content-search-label");
+      const filterBar = document.getElementById("category-filter-bar");
+      const mobileFilterToggle = document.getElementById("mobile-filter-toggle");
+      const mobileFilterMenu = document.getElementById("mobile-filter-menu");
+      const addButton = document.getElementById("add-button");
+      const dialog = document.getElementById("editor-dialog");
+      const form = document.getElementById("editor-form");
+      const destinationFields = document.getElementById("destination-fields");
+      const galleryFields = document.getElementById("gallery-fields");
+
+      const escapeHtml = (value) =>
+        String(value ?? "").replace(
+          /[&<>"']/g,
+          (character) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[character],
+        );
+
+      const imageUrl = (image) =>
+        image?.startsWith("/uploads/") ? `${API_ORIGIN}${image}` : image || "";
+
+      const getItemCategory = (item) =>
+        state.activeType === "messages"
+          ? item.destinasi || "Umum"
+          : item.category_name || "Kategori";
+
+      const getAvailableCategories = () => {
+        const items = state[state.activeType];
+        const available = new Set(items.map(getItemCategory));
+        const preferred =
+          state.activeType === "messages"
+            ? ["Umum", "Wisata Sejarah", "Wisata Alam", "Kuliner Medan", "Lainnya"]
+            : state.categories.map((category) => category.name);
+        const ordered = preferred.filter((category) => available.has(category));
+        const additional = [...available]
+          .filter((category) => !ordered.includes(category))
+          .sort((a, b) => a.localeCompare(b, "id"));
+        return [...ordered, ...additional];
+      };
+
+      const renderFilterButton = (category, isMobile) => {
+        const isAll = category === null;
+        const active = isAll
+          ? state.activeCategories.size === 0
+          : state.activeCategories.has(category);
+        const baseClass = isMobile
+          ? "min-h-11 w-full rounded-md px-3 py-2 text-left text-sm font-medium transition"
+          : "min-h-11 whitespace-nowrap rounded-lg px-4 py-2 text-sm font-medium transition";
+        const stateClass = active
+          ? "bg-[#1b3e2b] text-white"
+          : "bg-gray-100 text-gray-700 hover:bg-gray-200";
+        return `<button type="button" ${
+          isAll ? 'data-filter-all="true"' : `data-category-filter="${escapeHtml(category)}"`
+        } aria-pressed="${active}" class="${baseClass} ${stateClass}">${escapeHtml(category || "Semua")}</button>`;
+      };
+
+      const renderFilterControls = () => {
+        const categories = getAvailableCategories();
+        state.activeCategories.forEach((category) => {
+          if (!categories.includes(category)) state.activeCategories.delete(category);
+        });
+        filterBar.innerHTML = [
+          renderFilterButton(null, false),
+          ...categories.map((category) => renderFilterButton(category, false)),
+        ].join("");
+        mobileFilterMenu.innerHTML = [
+          renderFilterButton(null, true),
+          ...categories.map((category) => renderFilterButton(category, true)),
+        ].join("");
+
+        const activeLabel =
+          state.activeCategories.size === 0
+            ? "Semua"
+            : [...state.activeCategories].join(", ");
+        const viewLabel =
+          state.activeType === "messages"
+            ? "pesan masuk"
+            : state.activeType === "gallery"
+              ? "galeri"
+              : "destinasi";
+        mobileFilterToggle.setAttribute(
+          "aria-label",
+          `Filter kategori ${viewLabel}, aktif: ${activeLabel}`,
+        );
+        mobileFilterMenu.setAttribute(
+          "aria-label",
+          `Filter kategori ${viewLabel}`,
+        );
+      };
+
+      const setMobileFilterMenuOpen = (open) => {
+        mobileFilterMenu.classList.toggle("hidden", !open);
+        mobileFilterToggle.setAttribute("aria-expanded", String(open));
+      };
+
+      const request = async (path, options = {}) => {
+        const headers = new Headers(options.headers || {});
+        headers.set("Authorization", `Bearer ${token}`);
+
+        const response = await fetch(`${API_BASE}${path}`, {
+          ...options,
+          headers,
+        });
+        const result = await response.json().catch(() => ({}));
+
+        if (response.status === 401) {
+          localStorage.removeItem(TOKEN_KEY);
+          window.location.replace("./login.html");
+          throw new Error(result.message || "Sesi login berakhir. Silakan masuk kembali.");
+        }
+        if (!response.ok) {
+          throw new Error(result.message || "Permintaan gagal. Silakan coba kembali.");
+        }
+        return result;
+      };
+
+      const showNotice = (message, isError = false) => {
+        notice.textContent = message;
+        notice.className = `mt-6 rounded-lg border px-4 py-3 text-sm ${
+          isError
+            ? "border-red-200 bg-red-50 text-red-800"
+            : "border-green-200 bg-green-50 text-green-900"
+        }`;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      const hideNotice = () => {
+        notice.classList.add("hidden");
+      };
+
+      const renderStats = () => {
+        document.getElementById("destination-total").textContent =
+          state.destinations.length;
+        document.getElementById("gallery-total").textContent = state.gallery.length;
+        document.getElementById("featured-total").textContent =
+          state.destinations.filter((item) => item.is_top).length;
+      };
+
+      const renderCards = () => {
+        renderFilterControls();
+        grid.className =
+          "grid gap-x-6 gap-y-8 p-4 sm:grid-cols-2 sm:gap-y-10 sm:p-6 xl:grid-cols-3";
+        emptyBox.textContent = "Belum ada konten yang sesuai.";
+        const items = state[state.activeType];
+        const query = searchInput.value.trim().toLocaleLowerCase("id");
+        const filtered = items.filter((item) => {
+          const matchesCategory =
+            state.activeCategories.size === 0 ||
+            state.activeCategories.has(getItemCategory(item));
+          const searchable = [
+            item.name,
+            item.title,
+            item.address,
+            item.description,
+            item.category_name,
+            item.sub_category,
+            item.destination_name,
+          ]
+            .filter(Boolean)
+            .join(" ")
+            .toLocaleLowerCase("id");
+          return matchesCategory && searchable.includes(query);
+        });
+
+        loading.classList.add("hidden");
+        errorBox.classList.add("hidden");
+        count.textContent = `${filtered.length} dari ${items.length} ${
+          state.activeType === "destinations" ? "destinasi" : "foto galeri"
+        }`;
+        count.classList.remove("hidden");
+        emptyBox.classList.toggle("hidden", filtered.length > 0);
+        grid.innerHTML = filtered
+          .map((item) => {
+            const title = state.activeType === "destinations" ? item.name : item.title;
+            const category = getItemCategory(item);
+            const subtitle = state.activeType === "destinations"
+              ? [item.sub_category, item.address || "Alamat belum diisi"]
+                  .filter(Boolean)
+                  .join(" · ")
+              : item.destination_name || "Foto galeri";
+            const description = item.description || "Belum ada deskripsi.";
+            const image = imageUrl(item.image);
+            const badge =
+              state.activeType === "destinations" && item.is_top
+                ? '<span class="rounded-full bg-yellow-100 px-2.5 py-1 text-xs font-bold text-yellow-900">Top destination</span>'
+                : "";
+            return `
+              <article class="group flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+                <div class="relative aspect-[16/10] overflow-hidden bg-green-950 sm:aspect-[4/3]">
+                  ${
+                    image
+                      ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(title)}" class="size-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />`
+                      : '<div class="grid size-full place-items-center text-sm text-amber-50/70">Tidak ada gambar</div>'
+                  }
+                  <span class="absolute top-3 left-3 bg-amber-50 px-3 py-1 text-xs font-bold tracking-wide text-green-950">${escapeHtml(category)}</span>
+                  ${badge ? `<span class="absolute top-3 right-3">${badge}</span>` : ""}
+                </div>
+                <div class="flex flex-1 flex-col p-4 sm:p-5">
+                  <p class="text-xs font-bold tracking-widest text-red-900 uppercase">${state.activeType === "destinations" ? "Destinasi Medan" : "Foto galeri"}</p>
+                  <h3 class="mt-2 font-display text-xl leading-tight font-bold text-green-950 sm:text-2xl">${escapeHtml(title)}</h3>
+                  <p class="mt-2 text-sm text-stone-600">${escapeHtml(subtitle)}</p>
+                  <p class="mt-4 flex-1 line-clamp-3 text-sm leading-relaxed text-stone-700">${escapeHtml(description)}</p>
+                  <div class="mt-5 flex gap-2 border-t border-stone-100 pt-4">
+                    <button type="button" data-action="edit" data-id="${escapeHtml(item.id)}" class="min-h-11 flex-1 rounded-lg border border-green-950 px-3 py-2 text-sm font-semibold text-green-950 transition hover:bg-green-50">Edit</button>
+                    <button type="button" data-action="delete" data-id="${escapeHtml(item.id)}" class="min-h-11 flex-1 rounded-lg border border-red-200 px-3 py-2 text-sm font-semibold text-red-800 transition hover:bg-red-50">Hapus</button>
+                  </div>
+                </div>
+              </article>`;
+          })
+          .join("");
+      };
+
+      const renderMessages = () => {
+        renderFilterControls();
+        const query = searchInput.value.trim().toLocaleLowerCase("id");
+        const filtered = state.messages.filter((message) => {
+          const matchesCategory =
+            state.activeCategories.size === 0 ||
+            state.activeCategories.has(getItemCategory(message));
+          const searchable = [
+            message.nama,
+            message.email,
+            message.destinasi,
+            message.pesan,
+          ]
+            .filter(Boolean)
+            .join(" ")
+            .toLocaleLowerCase("id");
+          return matchesCategory && searchable.includes(query);
+        });
+
+        loading.classList.add("hidden");
+        errorBox.classList.add("hidden");
+        count.textContent = `${filtered.length} dari ${state.messages.length} pesan masuk`;
+        count.classList.remove("hidden");
+        emptyBox.textContent =
+          state.messages.length === 0
+            ? "Belum ada pesan masuk."
+            : "Tidak ada pesan yang sesuai dengan pencarian.";
+        emptyBox.classList.toggle("hidden", filtered.length > 0);
+        grid.className = "grid gap-4 p-4 sm:p-6";
+        grid.innerHTML = filtered
+          .map((message) => {
+            const name = escapeHtml(message.nama);
+            const email = message.email
+              ? `<a href="mailto:${encodeURIComponent(message.email)}" class="font-semibold text-green-900 underline decoration-green-900/30 underline-offset-2 hover:text-red-900">${escapeHtml(message.email)}</a>`
+              : '<span class="text-stone-500">Email tidak dicantumkan</span>';
+            const createdAt = new Date(message.created_at);
+            const dateLabel = Number.isNaN(createdAt.getTime())
+              ? "Waktu tidak diketahui"
+              : createdAt.toLocaleString("id-ID", {
+                  dateStyle: "medium",
+                  timeStyle: "short",
+                });
+            return `
+              <article class="rounded-2xl border border-stone-200 bg-white p-5 shadow-md transition duration-300 hover:-translate-y-0.5 hover:shadow-lg sm:p-6">
+                <div class="flex flex-col gap-3 border-b border-stone-100 pb-4 sm:flex-row sm:items-start sm:justify-between">
+                  <div>
+                    <h2 class="font-display text-xl font-bold text-green-950">${name}</h2>
+                    <p class="mt-1 text-sm">${email}</p>
+                    <span class="mt-3 inline-flex rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-green-950">${escapeHtml(message.destinasi || "Umum")}</span>
+                  </div>
+                  <time class="shrink-0 text-xs text-stone-500" datetime="${escapeHtml(message.created_at || "")}">${escapeHtml(dateLabel)}</time>
+                </div>
+                <p class="whitespace-pre-wrap break-words py-4 text-sm leading-relaxed text-stone-700">${escapeHtml(message.pesan)}</p>
+                <div class="flex justify-end border-t border-stone-100 pt-4">
+                  <button type="button" data-message-delete="${escapeHtml(message.id)}" aria-label="Hapus pesan dari ${name}" class="min-h-11 rounded-lg border border-red-200 px-4 py-2 text-sm font-semibold text-red-800 transition hover:bg-red-50">Hapus pesan</button>
+                </div>
+              </article>`;
+          })
+          .join("");
+      };
+
+      const renderCurrentView = () => {
+        if (state.activeType === "messages") {
+          if (state.messagesLoaded) renderMessages();
+          return;
+        }
+        renderCards();
+      };
+
+      const loadContent = async () => {
+        hideNotice();
+        loading.classList.remove("hidden");
+        loading.textContent = "Memuat konten...";
+        count.classList.add("hidden");
+        errorBox.classList.add("hidden");
+        emptyBox.classList.add("hidden");
+        grid.innerHTML = "";
+
+        try {
+          const [destinations, gallery] = await Promise.all([
+            request("/destinations"),
+            request("/gallery"),
+          ]);
+          state.destinations = destinations;
+          state.gallery = gallery;
+          const categoriesById = new Map(
+            FALLBACK_CATEGORIES.map((category) => [category.id, category.name]),
+          );
+          [...destinations, ...gallery].forEach((item) => {
+            if (item.category_id && item.category_name) {
+              categoriesById.set(Number(item.category_id), item.category_name);
+            }
+          });
+          state.categories = [...categoriesById].map(([id, name]) => ({ id, name }));
+          renderStats();
+          renderCurrentView();
+        } catch (error) {
+          if (state.activeType !== "messages") {
+            loading.classList.add("hidden");
+            count.classList.add("hidden");
+            errorBox.textContent = error.message;
+            errorBox.classList.remove("hidden");
+          }
+        }
+      };
+
+      const loadMessages = async () => {
+        hideNotice();
+        loading.textContent = "Memuat pesan...";
+        loading.classList.remove("hidden");
+        count.classList.add("hidden");
+        errorBox.classList.add("hidden");
+        emptyBox.classList.add("hidden");
+        grid.innerHTML = "";
+
+        try {
+          state.messages = await request("/messages");
+          state.messagesLoaded = true;
+          if (state.activeType === "messages") renderMessages();
+        } catch (error) {
+          if (state.activeType === "messages") {
+            loading.classList.add("hidden");
+            count.classList.add("hidden");
+            errorBox.textContent = error.message;
+            errorBox.classList.remove("hidden");
+          }
+        }
+      };
+
+      const setActiveType = (type) => {
+        state.activeType = type;
+        state.activeCategories.clear();
+        setMobileFilterMenuOpen(false);
+        const tabs = [
+          ["destinations-tab", "destinations"],
+          ["gallery-tab", "gallery"],
+          ["messages-tab", "messages"],
+        ];
+        tabs.forEach(([id, tabType]) => {
+          const active = type === tabType;
+          const tab = document.getElementById(id);
+          tab.setAttribute("aria-selected", String(active));
+          tab.className = active
+            ? "min-h-11 rounded-lg bg-green-950 px-4 py-2 text-sm font-semibold text-amber-50"
+            : "min-h-11 rounded-lg bg-stone-100 px-4 py-2 text-sm font-semibold text-stone-700 transition hover:bg-stone-200";
+        });
+        const messagesActive = type === "messages";
+        searchLabel.textContent = messagesActive ? "Cari pesan masuk" : "Cari konten";
+        searchInput.setAttribute(
+          "aria-label",
+          messagesActive ? "Cari pesan masuk" : "Cari konten",
+        );
+        searchInput.placeholder = messagesActive
+          ? "Cari nama, email, atau isi pesan..."
+          : "Cari konten...";
+        addButton.classList.toggle("hidden", messagesActive);
+        addButton.textContent =
+          type === "gallery" ? "+ Tambah foto" : "+ Tambah destinasi";
+        searchInput.value = "";
+        renderFilterControls();
+        if (messagesActive) {
+          loadMessages();
+        } else {
+          renderCards();
+        }
+      };
+
+      const populateSelect = (select, options, placeholder) => {
+        select.innerHTML =
+          (placeholder
+            ? `<option value="">${escapeHtml(placeholder)}</option>`
+            : "") +
+          options
+            .map(
+              (option) =>
+                `<option value="${escapeHtml(option.id)}">${escapeHtml(option.name)}</option>`,
+            )
+            .join("");
+      };
+
+      const openEditor = (type, item = null) => {
+        state.activeType = type;
+        state.editingId = item?.id ?? null;
+        form.reset();
+
+        const isDestination = type === "destinations";
+        destinationFields.disabled = !isDestination;
+        destinationFields.classList.toggle("hidden", !isDestination);
+        galleryFields.disabled = isDestination;
+        galleryFields.classList.toggle("hidden", isDestination);
+
+        const categorySelect = isDestination
+          ? destinationFields.elements.category_id
+          : galleryFields.elements.category_id;
+        populateSelect(categorySelect, state.categories);
+        if (!isDestination) {
+          populateSelect(
+            galleryFields.elements.destination_id,
+            state.destinations.map((destination) => ({
+              id: destination.id,
+              name: destination.name,
+            })),
+            "Tidak terkait destinasi",
+          );
+        }
+
+        document.getElementById("editor-eyebrow").textContent = isDestination
+          ? "Destinasi"
+          : "Galeri";
+        document.getElementById("editor-title").textContent = item
+          ? `Edit ${isDestination ? "destinasi" : "foto"}`
+          : `Tambah ${isDestination ? "destinasi" : "foto galeri"}`;
+        document.getElementById("save-button").textContent = item
+          ? "Simpan perubahan"
+          : "Simpan";
+
+        if (item) {
+          const fields = isDestination ? destinationFields.elements : galleryFields.elements;
+          Object.entries(item).forEach(([key, value]) => {
+            const field = fields.namedItem(key);
+            if (!field || field.type === "file") return;
+            if (field.type === "checkbox") {
+              field.checked = Boolean(value);
+            } else if (key === "menu_items" && Array.isArray(value)) {
+              field.value = value.join("\n");
+            } else if (key === "content_sources" && Array.isArray(value)) {
+              field.value = value.join("\n");
+            } else if (value !== null && value !== undefined) {
+              field.value = value;
+            }
+          });
+        }
+
+        const imageField = isDestination
+          ? destinationFields.elements.image
+          : galleryFields.elements.image;
+        imageField.required = !item;
+        dialog.showModal();
+      };
+
+      const closeEditor = () => {
+        dialog.close();
+        form.reset();
+        state.editingId = null;
+      };
+
+      const submitEditor = async (event) => {
+        event.preventDefault();
+        const isDestination = state.activeType === "destinations";
+        const editingId = state.editingId;
+        const endpoint = isDestination ? "/destinations" : "/gallery";
+        const formData = new FormData();
+
+        for (const [name, value] of new FormData(form)) {
+          formData.append(name, value);
+        }
+        const topCheckbox = destinationFields.elements.is_top;
+        if (isDestination) {
+          formData.set("is_top", String(topCheckbox.checked));
+        }
+        if (!isDestination && !formData.get("destination_id")) {
+          formData.set("destination_id", "");
+        }
+
+        const saveButton = document.getElementById("save-button");
+        saveButton.disabled = true;
+        saveButton.textContent = "Menyimpan...";
+        try {
+          await request(
+            editingId
+              ? `${endpoint}/${encodeURIComponent(editingId)}`
+              : endpoint,
+            {
+              method: editingId ? "PUT" : "POST",
+              body: formData,
+            },
+          );
+          closeEditor();
+          await loadContent();
+          showNotice(
+            `${isDestination ? "Destinasi" : "Foto galeri"} berhasil ${
+              editingId ? "diperbarui" : "ditambahkan"
+            }.`,
+          );
+        } catch (error) {
+          showNotice(error.message, true);
+        } finally {
+          saveButton.disabled = false;
+          saveButton.textContent = editingId ? "Simpan perubahan" : "Simpan";
+        }
+      };
+
+      document.getElementById("destinations-tab").addEventListener("click", () => {
+        setActiveType("destinations");
+      });
+      document.getElementById("gallery-tab").addEventListener("click", () => {
+        setActiveType("gallery");
+      });
+      document.getElementById("messages-tab").addEventListener("click", () => {
+        setActiveType("messages");
+      });
+      const handleCategoryFilter = (event) => {
+        const button = event.target.closest("[data-category-filter], [data-filter-all]");
+        if (!button) return;
+        const selectedFromMobileMenu = mobileFilterMenu.contains(button);
+        const isAll = button.dataset.filterAll === "true";
+        const selectedCategory = button.dataset.categoryFilter;
+        if (isAll) {
+          state.activeCategories.clear();
+        } else if (state.activeCategories.has(selectedCategory)) {
+          state.activeCategories.delete(selectedCategory);
+        } else {
+          state.activeCategories.add(selectedCategory);
+        }
+        renderCurrentView();
+        const keepMobileMenuOpen = selectedFromMobileMenu && !isAll;
+        setMobileFilterMenuOpen(keepMobileMenuOpen);
+        if (selectedFromMobileMenu) {
+          const nextFocus = keepMobileMenuOpen
+            ? [...mobileFilterMenu.querySelectorAll("[data-category-filter]")].find(
+                (filter) => filter.dataset.categoryFilter === selectedCategory,
+              )
+            : mobileFilterToggle;
+          nextFocus?.focus();
+        }
+      };
+      filterBar.addEventListener("click", handleCategoryFilter);
+      mobileFilterMenu.addEventListener("click", handleCategoryFilter);
+      mobileFilterToggle.addEventListener("click", () => {
+        const isOpen =
+          mobileFilterToggle.getAttribute("aria-expanded") === "true";
+        setMobileFilterMenuOpen(!isOpen);
+      });
+      document.addEventListener("click", (event) => {
+        const filterButton = event.target.closest(
+          "[data-category-filter], [data-filter-all]",
+        );
+        if (
+          !filterButton &&
+          !mobileFilterMenu.contains(event.target) &&
+          !mobileFilterToggle.contains(event.target)
+        ) {
+          setMobileFilterMenuOpen(false);
+        }
+      });
+      document.addEventListener("keydown", (event) => {
+        if (
+          event.key === "Escape" &&
+          mobileFilterToggle.getAttribute("aria-expanded") === "true"
+        ) {
+          setMobileFilterMenuOpen(false);
+          mobileFilterToggle.focus();
+        }
+      });
+      document.getElementById("add-button").addEventListener("click", () => {
+        openEditor(state.activeType);
+      });
+      searchInput.addEventListener("input", renderCurrentView);
+      document.getElementById("close-editor").addEventListener("click", closeEditor);
+      document.getElementById("cancel-editor").addEventListener("click", closeEditor);
+      form.addEventListener("submit", submitEditor);
+      document.getElementById("logout-button").addEventListener("click", () => {
+        localStorage.removeItem(TOKEN_KEY);
+        window.location.replace("./login.html");
+      });
+
+      grid.addEventListener("click", async (event) => {
+        const button = event.target.closest("button[data-action]");
+        if (!button) return;
+        const item = state[state.activeType].find(
+          (candidate) => String(candidate.id) === button.dataset.id,
+        );
+        if (!item) return;
+
+        if (button.dataset.action === "edit") {
+          openEditor(state.activeType, item);
+          return;
+        }
+
+        const label = state.activeType === "destinations" ? item.name : item.title;
+        if (!window.confirm(`Hapus "${label}"? Tindakan ini tidak dapat dibatalkan.`)) return;
+        button.disabled = true;
+        try {
+          const endpoint = state.activeType === "destinations" ? "/destinations" : "/gallery";
+          await request(`${endpoint}/${encodeURIComponent(item.id)}`, { method: "DELETE" });
+          await loadContent();
+          showNotice("Konten berhasil dihapus.");
+        } catch (error) {
+          button.disabled = false;
+          showNotice(error.message, true);
+        }
+      });
+
+      grid.addEventListener("click", async (event) => {
+        const button = event.target.closest("button[data-message-delete]");
+        if (!button) return;
+        const message = state.messages.find(
+          (item) => String(item.id) === button.dataset.messageDelete,
+        );
+        if (!message) return;
+
+        if (!window.confirm(`Hapus pesan dari "${message.nama}"? Tindakan ini tidak dapat dibatalkan.`)) return;
+        button.disabled = true;
+        try {
+          await request(`/messages?id=${encodeURIComponent(message.id)}`, {
+            method: "DELETE",
+          });
+          state.messages = state.messages.filter(
+            (item) => String(item.id) !== String(message.id),
+          );
+          if (state.activeType === "messages") renderMessages();
+          showNotice("Pesan berhasil dihapus.");
+        } catch (error) {
+          button.disabled = false;
+          showNotice(error.message, true);
+        }
+      });
+
+      loadContent();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+ALTER TABLE destinations
+ADD COLUMN IF NOT EXISTS menu_items TEXT[] NOT NULL DEFAULT '{}';
+
+ALTER TABLE destinations
+ADD COLUMN IF NOT EXISTS content_sources TEXT[] NOT NULL DEFAULT '{}';

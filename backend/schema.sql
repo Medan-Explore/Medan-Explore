@@ -28,6 +28,8 @@ CREATE TABLE destinations (
     name VARCHAR(150) NOT NULL,
     address TEXT NOT NULL,
     description TEXT NOT NULL,
+    menu_items TEXT[] NOT NULL DEFAULT '{}',
+    content_sources TEXT[] NOT NULL DEFAULT '{}',
     opening_hours VARCHAR(50),
     closing_hours VARCHAR(50),
     ticket_price VARCHAR(100),

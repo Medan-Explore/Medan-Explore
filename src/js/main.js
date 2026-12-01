@@ -78,6 +78,16 @@ const buildDetailModal = () => {
         <h2 id="dm-name" class="mt-2 text-3xl font-bold text-green-950"></h2>
         <p id="dm-address" class="mt-1 text-sm text-gray-500"></p>
         <p id="dm-desc" class="mt-4 leading-relaxed text-gray-700"></p>
+        <section id="dm-menu-section" class="mt-6 hidden border-t border-gray-200 pt-4">
+          <h3 class="font-display text-xl font-bold text-green-950">Menu yang tercantum</h3>
+          <ul id="dm-menu" class="mt-3 list-disc space-y-1 pl-5 text-sm text-gray-700"></ul>
+          <p id="dm-menu-empty" class="mt-2 hidden text-sm text-gray-500"></p>
+          <p class="mt-2 text-xs text-gray-500">Menu dan ketersediaan dapat berubah; cek langsung ke tempat makan.</p>
+          <div id="dm-content-sources" class="mt-4 hidden text-xs text-gray-500">
+            Referensi:
+            <span id="dm-source-links" class="ml-1 inline-flex flex-wrap gap-x-3 gap-y-1"></span>
+          </div>
+        </section>
         <dl class="mt-6 grid grid-cols-2 gap-4 border-t pt-4 text-sm">
           <div><dt class="font-semibold text-gray-500">Jam buka</dt><dd id="dm-open" class="mt-1 font-semibold text-green-950"></dd></div>
           <div><dt class="font-semibold text-gray-500">Jam tutup</dt><dd id="dm-closing" class="mt-1 font-semibold text-green-950"></dd></div>
@@ -111,6 +121,39 @@ const openDetail = async (id) => {
   $("#dm-name").textContent = d.name;
   $("#dm-address").textContent = "📍 " + d.address;
   $("#dm-desc").textContent = d.description;
+  const menuItems = Array.isArray(d.menu_items) ? d.menu_items : [];
+  const menuSection = $("#dm-menu-section");
+  const menuList = $("#dm-menu");
+  const isCulinary = Number(d.category_id) === 4 || d.category_name === "Kuliner";
+  menuList.replaceChildren();
+  menuSection.classList.toggle("hidden", !isCulinary);
+  $("#dm-menu-empty").classList.toggle("hidden", menuItems.length > 0);
+  $("#dm-menu-empty").textContent = menuItems.length
+    ? ""
+    : "Belum ada menu yang bisa diverifikasi.";
+  menuItems.forEach((item) => {
+    const listItem = document.createElement("li");
+    listItem.textContent = item;
+    menuList.appendChild(listItem);
+  });
+  const sources = Array.isArray(d.content_sources) ? d.content_sources : [];
+  const sourceLinks = $("#dm-source-links");
+  sourceLinks.replaceChildren();
+  sources.forEach((source, index) => {
+    try {
+      const url = new URL(source);
+      if (url.protocol !== "https:" && url.protocol !== "http:") return;
+      const link = document.createElement("a");
+      link.href = url.href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = url.hostname.replace(/^www\./, "") || `Sumber ${index + 1}`;
+      sourceLinks.appendChild(link);
+    } catch (error) {
+      console.warn("Referensi konten tidak memakai URL yang valid:", error);
+    }
+  });
+  $("#dm-content-sources").classList.toggle("hidden", sourceLinks.childElementCount === 0);
   $("#dm-open").textContent = hoursText(d.opening_hours);
   $("#dm-closing").textContent = hoursText(d.closing_hours);
   detailLastFocus = document.activeElement;

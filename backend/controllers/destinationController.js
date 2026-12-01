@@ -13,6 +13,11 @@ const deleteLocalImage = (imagePath) => {
   }
 };
 
+const parseTextList = (value) => {
+  const items = Array.isArray(value) ? value : String(value || "").split(/\r?\n/);
+  return items.map((item) => String(item).trim()).filter(Boolean);
+};
+
 // GET /api/destinations (Bisa filter ?category_id=..., ?is_top=true, ?search=...)
 const getAllDestinations = async (req, res) => {
   try {
@@ -83,6 +88,8 @@ const createDestination = async (req, res) => {
       name,
       address,
       description,
+      menu_items,
+      content_sources,
       opening_hours,
       closing_hours,
       ticket_price,
@@ -104,8 +111,8 @@ const createDestination = async (req, res) => {
 
     const result = await pool.query(
       `INSERT INTO destinations 
-        (category_id, sub_category, name, address, description, opening_hours, closing_hours, ticket_price, image, image_source, is_top)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+        (category_id, sub_category, name, address, description, menu_items, content_sources, opening_hours, closing_hours, ticket_price, image, image_source, is_top)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
        RETURNING *`,
       [
         category_id,
@@ -113,6 +120,8 @@ const createDestination = async (req, res) => {
         name,
         address,
         description,
+        parseTextList(menu_items),
+        parseTextList(content_sources),
         opening_hours || null,
         closing_hours || null,
         ticket_price || null,
@@ -150,6 +159,8 @@ const updateDestination = async (req, res) => {
       name,
       address,
       description,
+      menu_items,
+      content_sources,
       opening_hours,
       closing_hours,
       ticket_price,
@@ -174,13 +185,15 @@ const updateDestination = async (req, res) => {
         name = $3,
         address = $4,
         description = $5,
-        opening_hours = $6,
-        closing_hours = $7,
-        ticket_price = $8,
-        image = $9,
-        image_source = $10,
-        is_top = $11
-       WHERE id = $12
+        menu_items = $6,
+        content_sources = $7,
+        opening_hours = $8,
+        closing_hours = $9,
+        ticket_price = $10,
+        image = $11,
+        image_source = $12,
+        is_top = $13
+       WHERE id = $14
        RETURNING *`,
       [
         category_id ?? oldData.category_id,
@@ -188,6 +201,10 @@ const updateDestination = async (req, res) => {
         name ?? oldData.name,
         address ?? oldData.address,
         description ?? oldData.description,
+        menu_items !== undefined ? parseTextList(menu_items) : oldData.menu_items || [],
+        content_sources !== undefined
+          ? parseTextList(content_sources)
+          : oldData.content_sources || [],
         opening_hours !== undefined ? opening_hours : oldData.opening_hours,
         closing_hours !== undefined ? closing_hours : oldData.closing_hours,
         ticket_price !== undefined ? ticket_price : oldData.ticket_price,

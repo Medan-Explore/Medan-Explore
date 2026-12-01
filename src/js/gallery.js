@@ -10,6 +10,8 @@ const badgeStyles = {
 const grid = document.getElementById("galleryGrid");
 const searchInput = document.getElementById("searchInput");
 const filterBtns = document.querySelectorAll(".filter-btn");
+const mobileFilterToggle = document.getElementById("mobile-filter-toggle");
+const mobileFilterMenu = document.getElementById("mobile-filter-menu");
 const countEl = document.getElementById("count");
 const emptyEl = document.getElementById("empty");
 const lightbox = document.getElementById("lightbox");
@@ -18,7 +20,7 @@ const lbTitle = document.getElementById("lb-title");
 const lbMeta = document.getElementById("lb-meta");
 const lbDesc = document.getElementById("lb-desc");
 
-let currentCategory = "All";
+const activeCategories = new Set();
 let visible = [];
 let currentIndex = 0;
 let lastFocus = null;
@@ -39,7 +41,7 @@ function imageEl(photo, big) {
   img.alt = photo.title;
   img.className = big
     ? "max-h-[65vh] w-auto max-w-full rounded-xl object-contain"
-    : "h-64 w-full object-cover transition duration-500 group-hover:scale-105";
+    : "size-full object-cover transition-transform duration-500 group-hover:scale-105";
   if (!big) img.loading = "lazy";
   img.onerror = () => img.replaceWith(placeholder(photo, big));
   return img;
@@ -52,7 +54,7 @@ function applyFilters() {
       p.title.toLowerCase().includes(term) ||
       p.desc.toLowerCase().includes(term);
     const matchesCategory =
-      currentCategory === "All" || p.category === currentCategory;
+      activeCategories.size === 0 || activeCategories.has(p.category);
     return matchesSearch && matchesCategory;
   });
   renderGrid();
@@ -71,18 +73,20 @@ function renderGrid() {
       "group block w-full cursor-pointer overflow-hidden rounded-2xl border bg-white text-left shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-4 focus-visible:outline-yellow-500";
 
     const frame = document.createElement("div");
-    frame.className = "h-64 overflow-hidden bg-[#1b3e2b]";
+    frame.className =
+      "relative aspect-[16/10] overflow-hidden bg-green-950 sm:aspect-[4/3]";
     frame.appendChild(imageEl(photo, false));
 
     const body = document.createElement("div");
-    body.className = "p-5";
+    body.className = "p-4 sm:p-5";
 
     const title = document.createElement("h3");
-    title.className = "mb-1 text-xl font-bold text-gray-900";
+    title.className =
+      "font-display text-xl font-bold leading-tight text-green-950 sm:text-2xl";
     title.textContent = photo.title;
 
     const loc = document.createElement("p");
-    loc.className = "text-xs text-gray-500";
+    loc.className = "mt-2 text-xs text-stone-600";
     loc.textContent = "Sumber gambar: " + (photo.source || "Tidak diketahui");
 
     body.append(title, loc);
@@ -92,24 +96,78 @@ function renderGrid() {
   });
 }
 
-function setActiveButton(category) {
+function setActiveButtons() {
   filterBtns.forEach((btn) => {
-    const active = btn.dataset.category === category;
+    const active =
+      btn.dataset.category === "All"
+        ? activeCategories.size === 0
+        : activeCategories.has(btn.dataset.category);
+    btn.classList.toggle("active", active);
     btn.classList.toggle("bg-[#1b3e2b]", active);
     btn.classList.toggle("text-white", active);
     btn.classList.toggle("bg-gray-100", !active);
     btn.classList.toggle("text-gray-700", !active);
+    btn.classList.toggle("hover:bg-gray-200", !active);
     btn.setAttribute("aria-pressed", String(active));
   });
+
+  const activeLabel =
+    activeCategories.size === 0 ? "Semua" : [...activeCategories].join(", ");
+  mobileFilterToggle.setAttribute(
+    "aria-label",
+    `Filter kategori, aktif: ${activeLabel}`,
+  );
 }
 
 filterBtns.forEach((btn) => {
   btn.addEventListener("click", () => {
-    currentCategory = btn.dataset.category;
-    setActiveButton(currentCategory);
+    const category = btn.dataset.category;
+    if (category === "All") {
+      activeCategories.clear();
+    } else if (activeCategories.has(category)) {
+      activeCategories.delete(category);
+    } else {
+      activeCategories.add(category);
+    }
+
+    setActiveButtons();
+    if (category === "All" || !mobileFilterMenu.contains(btn)) {
+      setMobileFilterMenuOpen(false);
+    }
     applyFilters();
   });
 });
+
+function setMobileFilterMenuOpen(open) {
+  mobileFilterMenu.classList.toggle("hidden", !open);
+  mobileFilterToggle.setAttribute("aria-expanded", String(open));
+}
+
+mobileFilterToggle.addEventListener("click", () => {
+  const isOpen = mobileFilterToggle.getAttribute("aria-expanded") === "true";
+  setMobileFilterMenuOpen(!isOpen);
+});
+
+document.addEventListener("click", (event) => {
+  if (
+    !mobileFilterMenu.contains(event.target) &&
+    !mobileFilterToggle.contains(event.target)
+  ) {
+    setMobileFilterMenuOpen(false);
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (
+    event.key === "Escape" &&
+    mobileFilterToggle.getAttribute("aria-expanded") === "true"
+  ) {
+    setMobileFilterMenuOpen(false);
+    mobileFilterToggle.focus();
+  }
+});
+
+setActiveButtons();
 searchInput.addEventListener("input", applyFilters);
 
 // ====== LIGHTBOX ======
@@ -157,7 +215,6 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight") step(1);
 });
 
-setActiveButton("All");
 apiGet("/gallery")
   .then((rows) => {
     photos = rows.map((g) => ({

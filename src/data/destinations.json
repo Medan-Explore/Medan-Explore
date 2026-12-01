@@ -177,7 +177,17 @@
       "category_id": 4,
       "name": "Ucok Durian",
       "address": "Kota Medan",
-      "description": "Surga bagi pecinta durian, buka dari pagi hingga malam.",
+      "description": "Toko oleh-oleh durian asal Medan yang menawarkan durian kupas, daging durian, pancake durian, buah durian utuh, dan es durian. Situs resminya mencantumkan gerai Medan di Jl. Pelajar No. 46.",
+      "menu_items": [
+        "Durian kupas",
+        "Daging durian",
+        "Pancake durian",
+        "Buah durian utuh",
+        "Es durian"
+      ],
+      "content_sources": [
+        "https://www.ucokdurian.id/"
+      ],
       "opening_hours": null,
       "closing_hours": null,
       "ticket_price": null,
@@ -192,7 +202,12 @@
       "category_id": 4,
       "name": "Merdeka Walk",
       "address": "Pusat Kota Medan",
-      "description": "Pusat kuliner outdoor di jantung kota yang ramai saat malam hari.",
+      "description": "Merdeka Walk dahulu dikenal sebagai kawasan kuliner terbuka di sekitar Lapangan Merdeka. Tenant memiliki menu masing-masing, jadi tidak ada satu daftar menu untuk seluruh kawasan; cek informasi lokasi terkini sebelum berkunjung.",
+      "menu_items": [],
+      "content_sources": [
+        "https://sumut.antaranews.com/berita/569301/progres-revitalisasi-lapangan-merdeka-di-medan",
+        "https://www.kompas.id/label/merdeka-walk-dibongkar"
+      ],
       "opening_hours": null,
       "closing_hours": null,
       "ticket_price": null,
@@ -207,7 +222,18 @@
       "category_id": 4,
       "name": "Pusat Bolu Meranti",
       "address": "Jl. Kruing, Kota Medan",
-      "description": "Tempat membeli oleh-oleh bolu gulung legendaris Medan.",
+      "description": "Produsen oleh-oleh dari Medan yang dikenal dengan bolu gulung. Katalog resminya juga mencantumkan lapis legit, lapis keju, bolu, kue sus, nastar, dan kopi.",
+      "menu_items": [
+        "Bolu gulung",
+        "Lapis legit",
+        "Lapis keju",
+        "Kue sus",
+        "Nastar",
+        "Kopi"
+      ],
+      "content_sources": [
+        "https://bolumeranti.co.id/"
+      ],
       "opening_hours": null,
       "closing_hours": null,
       "ticket_price": null,
@@ -278,7 +304,15 @@
       "category_id": 4,
       "name": "Miesop Vinde",
       "address": "Jl. Sunggal, depan Somerset",
-      "description": "Video @stevaniexu meraih 12 ribu likes; pernah menjual 700 porsi saat akhir pekan. Rekomendasi menu: tulang goreng. Info yang diberikan menyebut sertifikat Halal Indonesia.",
+      "description": "Kedai mie sop di Jalan Sunggal yang juga menampilkan menu tulang goreng dalam ulasan kuliner.",
+      "menu_items": [
+        "Mie sop",
+        "Tulang goreng"
+      ],
+      "content_sources": [
+        "https://www.instagram.com/miesop_vinde/",
+        "https://www.instagram.com/stevaniexu/reel/Dd0PE3oyDah/"
+      ],
       "opening_hours": "17.30",
       "closing_hours": "00.30",
       "ticket_price": "Mulai Rp14.000",
@@ -293,7 +327,15 @@
       "category_id": 4,
       "name": "NASTE - Nasi Goreng Daging Sate",
       "address": "Jl. Multatuli dan Jl. Wahid Hasyim",
-      "description": "Satu koki memasak 25 porsi sekaligus dengan bumbu rempah, bukan kecap manis. Gerobak memasang logo halal; komentar pelanggan menyorot acar bawang gratis.",
+      "description": "Tempat nasi goreng dengan pilihan topping daging sate ayam atau sapi.",
+      "menu_items": [
+        "Nasi goreng daging sate ayam",
+        "Nasi goreng daging sate sapi"
+      ],
+      "content_sources": [
+        "https://www.instagram.com/nasteindonesia/",
+        "https://gofood.co.id/id/medan/restaurant/naste-nasi-goreng-daging-sate-jl-razak-04aaffe6-bca4-490e-a075-06b3fbfc034a?locale=en"
+      ],
       "opening_hours": null,
       "closing_hours": "01.00",
       "ticket_price": "Cek menu aplikasi",
@@ -308,7 +350,15 @@
       "category_id": 4,
       "name": "Pondok Kikil / Katupek Gulai Tunjang",
       "address": "Bromo Ujung, Medan",
-      "description": "Pernah diulas @makanhalalmedan. Seporsi berisi ketupat, gulai kikil, dan salabulek; pengunjung mengambil nomor antrean. Kikil lembut dengan gulai yang tidak terlalu kuat.",
+      "description": "Warung di kawasan Bromo Ujung yang dikenal dengan katupek gulai tunjang. Unggahan kuliner tentang tempat ini juga menyebut gulai jangek.",
+      "menu_items": [
+        "Katupek gulai tunjang",
+        "Gulai jangek"
+      ],
+      "content_sources": [
+        "https://www.instagram.com/reel/DdEPZMBucGV/",
+        "https://www.facebook.com/DeliFoodMedan.id/videos/katupek-gulai-tunjang-pondok-kikiljl-ikhlas-masuk-dari-jalan-bromo-ujung-medanlo/3615424415299533/"
+      ],
       "opening_hours": null,
       "closing_hours": null,
       "ticket_price": "Sekitar Rp18.000",
@@ -323,7 +373,13 @@
       "category_id": 4,
       "name": "Mie Balap Oma",
       "address": "Jl. Balai Desa, Helvetia",
-      "description": "Disebut hidden gem oleh @kulinerkoko. Mie balap dimasak dari teras rumah, sekitar 25 porsi per wajan; pemilik menyatakan sajiannya 100% halal dan Muslim-friendly.",
+      "description": "Tempat makan di kawasan Helvetia yang dikenal dengan sajian mie balap. Informasi menu yang dapat dipastikan dari sumber publik terbatas pada hidangan tersebut.",
+      "menu_items": [
+        "Mie balap"
+      ],
+      "content_sources": [
+        "https://www.tiktok.com/@kuliner_koko/video/7641818541527780628"
+      ],
       "opening_hours": null,
       "closing_hours": null,
       "ticket_price": "Sekitar Rp6.000",
@@ -338,7 +394,15 @@
       "category_id": 4,
       "name": "Onde Mutiara",
       "address": "Ruko Mutiara Residence dan Jl. Sutrisno",
-      "description": "Resep keluarga diteruskan oleh pemilik muda; lebih dari 10 ribu onde dibuat per bulan. Ubi ditumbuk manual di lesung batu, dengan isian kacang hijau, cokelat, atau keju. Tanpa telur dan bawang.",
+      "description": "Usaha jajanan oleh-oleh Medan yang menjual onde-onde, cico, dan cientoi. Akun resminya mencantumkan gerai di Ruko Mutiara Residence dan Jl. Sutrisno.",
+      "menu_items": [
+        "Onde-onde",
+        "Cico",
+        "Cientoi"
+      ],
+      "content_sources": [
+        "https://www.instagram.com/ondemutiara/"
+      ],
       "opening_hours": "09.00",
       "closing_hours": "17.30",
       "ticket_price": "Rp3.000 per buah",
@@ -353,7 +417,13 @@
       "category_id": 4,
       "name": "Mie Ayam Abadi 88",
       "address": "Komplek Buckingham, Ring Road",
-      "description": "Misoa homemade berkuah sumsum sapi, brisket sapi Australia, dan bakso. Pilihan lain termasuk kwetiau goreng seafood, telur bebek, serta bacang telur asin. Info yang diberikan menyebut sertifikasi halal.",
+      "description": "Kedai mie ayam di kawasan Komplek Buckingham, Ring Road. Salah satu unggahan kuliner yang ditemukan menampilkan misoa buatan sendiri dengan Australian beef shortplate dan kuah kaldu sumsum sapi.",
+      "menu_items": [
+        "Misoa homemade dengan Australian beef shortplate dan kuah kaldu sumsum sapi"
+      ],
+      "content_sources": [
+        "https://www.instagram.com/reel/Dd8HJA-BTXN/"
+      ],
       "opening_hours": "07.00",
       "closing_hours": "21.00",
       "ticket_price": "Cek menu aplikasi",
@@ -368,7 +438,15 @@
       "category_id": 4,
       "name": "Nasi Uduk Jelambar Fajar",
       "address": "Jl. Wahidin No. 3F",
-      "description": "Video @wilson.ngjelraldo ramai dibagikan dengan keterangan 'NO PORK NO LARD'. Menu yang disebut antara lain ayam berbumbu, ikan garam asam, kerabu haisom, dan Indomie Jelambar.",
+      "description": "Usaha nasi uduk khas Jelambar di Medan. Akun resminya pernah mempromosikan menu Garang Asam Bawal selain nasi uduk.",
+      "menu_items": [
+        "Nasi uduk",
+        "Garang Asam Bawal"
+      ],
+      "content_sources": [
+        "https://www.instagram.com/nasi.udukjelambar/",
+        "https://www.instagram.com/p/DaKNrVaTRO_/"
+      ],
       "opening_hours": null,
       "closing_hours": null,
       "ticket_price": "Cek menu aplikasi",
@@ -383,7 +461,13 @@
       "category_id": 4,
       "name": "Sawah Kita - Nasi Goreng Khusus",
       "address": "Medan",
-      "description": "Nasi goreng dimasak dengan aroma asap wajan, tersedia dengan rendang, kangkung terasi, atau ayam cabai hijau. Porsi jumbo dan kerap masuk rekomendasi nasi goreng Medan.",
+      "description": "Tempat makan di Medan yang dikenal dengan nasi goreng. Varian lain belum dicantumkan karena belum ditemukan daftar menu publik yang dapat dipastikan untuk lokasi pada data ini.",
+      "menu_items": [
+        "Nasi goreng"
+      ],
+      "content_sources": [
+        "https://www.tiktok.com/@sawah.kita/video/7623662228562054418"
+      ],
       "opening_hours": null,
       "closing_hours": null,
       "ticket_price": "Cek menu aplikasi",
@@ -398,7 +482,19 @@
       "category_id": 4,
       "name": "Restoran Garuda",
       "address": "Jl. Gajah Mada No. 8",
-      "description": "Rumah makan Padang yang berdiri sejak 1976. Soto Medan, rendang, dan ayam gulai menjadi pilihan; sering dikunjungi keluarga dan direkomendasikan pencinta kuliner lokal.",
+      "description": "Rumah makan masakan Minang-Melayu yang berdiri sejak 1976. Situs resminya mencantumkan lauk dan hidangan seperti kari kambing, ayam goreng, daun ubi gulai, sambal, kikil, dan ikan gembung bakar.",
+      "menu_items": [
+        "Kari kambing",
+        "Ayam goreng",
+        "Sayur daun ubi gulai",
+        "Sambal merah atau hijau",
+        "Kikil",
+        "Ikan gembung bakar",
+        "Jus Martabe"
+      ],
+      "content_sources": [
+        "https://restorangaruda.com/menu/"
+      ],
       "opening_hours": null,
       "closing_hours": null,
       "ticket_price": "Cek menu aplikasi",

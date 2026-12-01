@@ -25,8 +25,8 @@ async function seed() {
       await client.query(
         `INSERT INTO destinations (
           id, category_id, sub_category, name, address, description,
-          opening_hours, closing_hours, ticket_price, image, image_source, is_top, created_at
-        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)`,
+          menu_items, content_sources, opening_hours, closing_hours, ticket_price, image, image_source, is_top, created_at
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)`,
         [
           dest.id,
           dest.category_id,
@@ -34,6 +34,8 @@ async function seed() {
           dest.name,
           dest.address,
           dest.description,
+          dest.menu_items || [],
+          dest.content_sources || [],
           dest.opening_hours || null,
           dest.closing_hours || null,
           dest.ticket_price || null,

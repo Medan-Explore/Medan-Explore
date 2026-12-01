@@ -35,6 +35,21 @@ html {
   outline-color: #eab308;
 }
 
+:where(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="file"]):not([type="hidden"]):not(:disabled),
+  textarea:not(:disabled),
+  select:not(:disabled)
+):focus {
+  outline: none;
+  border-color: #1b3e2b;
+  box-shadow: 0 0 0 2px rgb(27 62 43 / 18%);
+}
+
+:where(input, textarea).border-red-500:focus {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 2px rgb(239 68 68 / 20%);
+}
+
 .pucuk {
   height: 12px;
   background-image: url("./images/pucuk-rebung.svg");
