@@ -5,8 +5,10 @@ const helmet = require("helmet");
 require("dotenv").config();
 
 const pool = require("./config/db");
+const authRoutes = require("./routes/authRoutes");
 const destinationRoutes = require("./routes/destinationRoutes");
 const galleryRoutes = require("./routes/galleryRoutes");
+const messageRoutes = require("./routes/messageRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -26,8 +28,10 @@ app.get("/api/health", async (req, res) => {
   }
 });
 
+app.use("/api/auth", authRoutes);
 app.use("/api/destinations", destinationRoutes);
 app.use("/api/gallery", galleryRoutes);
+app.use("/api/messages", messageRoutes);
 
 // Global error handler (menangkap error validasi file Multer dengan rapi)
 app.use((err, req, res, next) => {
