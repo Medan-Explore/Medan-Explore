@@ -1,15 +1,14 @@
-const API_ORIGIN = "http://localhost:5000";
+const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+const API_ORIGIN = isLocal ? "http://localhost:5000" : window.location.origin;
 const API_URL = API_ORIGIN + "/api";
 
 const apiGet = async (path) => {
   const res = await fetch(API_URL + path);
-  if (!res.ok)
-    throw new Error("Gagal memuat " + path + " (" + res.status + ")");
+  if (!res.ok) throw new Error("Gagal memuat " + path + " (" + res.status + ")");
   return res.json();
 };
 
-const resolveImage = (p) =>
-  p && p.startsWith("/uploads/") ? API_ORIGIN + p : p;
+const resolveImage = (p) => (p && p.startsWith("/uploads/") ? API_ORIGIN + p : p);
 
 let dataPromise = null;
 const loadData = () => {
@@ -29,16 +28,12 @@ const loadData = () => {
   return dataPromise;
 };
 
-const categoryName = (data, id) =>
-  (data.categories.find((c) => c.id === id) || {}).name || "";
+const categoryName = (data, id) => (data.categories.find((c) => c.id === id) || {}).name || "";
 
 const escapeHtml = (s) =>
   String(s ?? "").replace(
     /[&<>"']/g,
-    (c) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
-        c
-      ],
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
   );
 
 const imageSrc = (d) => resolveImage(d.image);
@@ -63,8 +58,7 @@ let detailLastFocus = null;
 const buildDetailModal = () => {
   const el = document.createElement("div");
   el.id = "detail-modal";
-  el.className =
-    "fixed inset-0 z-[60] hidden items-center justify-center bg-black/70 p-4";
+  el.className = "fixed inset-0 z-[60] hidden items-center justify-center bg-black/70 p-4";
   el.setAttribute("role", "dialog");
   el.setAttribute("aria-modal", "true");
   el.setAttribute("aria-labelledby", "dm-name");
@@ -116,8 +110,7 @@ const openDetail = async (id) => {
   detailModal ||= buildDetailModal();
   const $ = (sel) => detailModal.querySelector(sel);
   $("#dm-image").innerHTML = imgTag(d, "size-full object-cover", d.name);
-  $("#dm-source").textContent =
-    "Sumber gambar: " + (d.image_source || "Tidak diketahui");
+  $("#dm-source").textContent = "Sumber gambar: " + (d.image_source || "Tidak diketahui");
   $("#dm-name").textContent = d.name;
   $("#dm-address").textContent = "📍 " + d.address;
   $("#dm-desc").textContent = d.description;
@@ -128,9 +121,7 @@ const openDetail = async (id) => {
   menuList.replaceChildren();
   menuSection.classList.toggle("hidden", !isCulinary);
   $("#dm-menu-empty").classList.toggle("hidden", menuItems.length > 0);
-  $("#dm-menu-empty").textContent = menuItems.length
-    ? ""
-    : "Belum ada menu yang bisa diverifikasi.";
+  $("#dm-menu-empty").textContent = menuItems.length ? "" : "Belum ada menu yang bisa diverifikasi.";
   menuItems.forEach((item) => {
     const listItem = document.createElement("li");
     listItem.textContent = item;
@@ -176,12 +167,7 @@ document.addEventListener("click", (e) => {
   if (trigger) openDetail(Number(trigger.dataset.detailId));
 });
 document.addEventListener("keydown", (e) => {
-  if (
-    e.key === "Escape" &&
-    detailModal &&
-    !detailModal.classList.contains("hidden")
-  )
-    closeDetail();
+  if (e.key === "Escape" && detailModal && !detailModal.classList.contains("hidden")) closeDetail();
 });
 
 // TOP DESTINATION
@@ -222,8 +208,7 @@ const renderTopDestination = async () => {
       .join("");
   } catch (err) {
     console.error(err);
-    list.innerHTML =
-      '<p class="md:col-span-2 lg:col-span-3 text-stone-600">Data destinasi gagal dimuat.</p>';
+    list.innerHTML = '<p class="md:col-span-2 lg:col-span-3 text-stone-600">Data destinasi gagal dimuat.</p>';
   }
 };
 
@@ -248,9 +233,7 @@ const setMenu = (open) => {
 };
 
 btn.addEventListener("click", () => setMenu(!isOpen));
-menu
-  .querySelectorAll("a")
-  .forEach((a) => a.addEventListener("click", () => setMenu(false)));
+menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
 desktop.addEventListener("change", () => setMenu(false)); // rapikan state saat layar di-resize
 setMenu(false);
 

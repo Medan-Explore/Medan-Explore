@@ -20,16 +20,10 @@
         class="relative hidden overflow-hidden bg-green-950 p-12 text-amber-50 lg:flex lg:flex-col lg:justify-between"
       >
         <div class="motif absolute inset-0 opacity-30"></div>
-        <a href="../index.html" class="relative font-display text-2xl font-bold text-yellow-500">
-          Medan Explore
-        </a>
+        <a href="../index.html" class="relative font-display text-2xl font-bold text-yellow-500"> Medan Explore </a>
         <div class="relative max-w-xl">
-          <p class="text-sm font-semibold tracking-[0.25em] text-yellow-500 uppercase">
-            Ruang pengelola
-          </p>
-          <h1 class="mt-5 font-display text-6xl leading-tight font-extrabold">
-            Kelola destinasi dan foto Medan.
-          </h1>
+          <p class="text-sm font-semibold tracking-[0.25em] text-yellow-500 uppercase">Ruang pengelola</p>
+          <h1 class="mt-5 font-display text-6xl leading-tight font-extrabold">Kelola destinasi dan foto Medan.</h1>
           <p class="mt-6 max-w-lg text-lg leading-relaxed text-amber-50/75">
             Tambah destinasi baru, unggah foto terbaru, dan hapus data yang sudah tidak berlaku.
           </p>
@@ -39,19 +33,10 @@
 
       <section class="flex items-center justify-center px-6 py-12">
         <div class="w-full max-w-md">
-          <a
-            href="../index.html"
-            class="font-display text-xl font-bold text-green-950 lg:hidden"
-          >
-            Medan Explore
-          </a>
+          <a href="../index.html" class="font-display text-xl font-bold text-green-950 lg:hidden"> Medan Explore </a>
           <div class="mt-10 lg:mt-0">
-            <p class="text-sm font-semibold tracking-widest text-red-900 uppercase">
-              KHUSUS PENGELOLA
-            </p>
-            <h2 class="mt-2 font-display text-4xl font-bold text-green-950">
-              Masuk ke panel admin
-            </h2>
+            <p class="text-sm font-semibold tracking-widest text-red-900 uppercase">KHUSUS PENGELOLA</p>
+            <h2 class="mt-2 font-display text-4xl font-bold text-green-950">Masuk ke panel admin</h2>
             <p class="mt-3 text-stone-600">Gunakan akun admin untuk mengelola destinasi dan foto.</p>
           </div>
 
@@ -74,9 +59,7 @@
               />
             </label>
             <div>
-              <label for="login-password" class="mb-2 block text-sm font-semibold text-stone-700">
-                Password
-              </label>
+              <label for="login-password" class="mb-2 block text-sm font-semibold text-stone-700"> Password </label>
               <div class="relative">
                 <input
                   id="login-password"
@@ -95,12 +78,34 @@
                   aria-controls="login-password"
                   class="absolute inset-y-1 right-1 grid w-10 place-items-center rounded-md text-stone-500 transition hover:bg-stone-100 hover:text-green-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-800"
                 >
-                  <svg id="password-eye" aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <svg
+                    id="password-eye"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    class="size-5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
                     <path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" />
                     <circle cx="12" cy="12" r="2.5" />
                   </svg>
-                  <svg id="password-eye-off" aria-hidden="true" viewBox="0 0 24 24" class="hidden size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="m3 3 18 18M10.6 6.1A10.7 10.7 0 0 1 12 6c6.1 0 9.5 6 9.5 6a15.7 15.7 0 0 1-3.1 3.8M6.2 6.2C3.9 7.7 2.5 12 2.5 12s3.4 6 9.5 6c1.3 0 2.4-.3 3.4-.8" />
+                  <svg
+                    id="password-eye-off"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    class="hidden size-5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="m3 3 18 18M10.6 6.1A10.7 10.7 0 0 1 12 6c6.1 0 9.5 6 9.5 6a15.7 15.7 0 0 1-3.1 3.8M6.2 6.2C3.9 7.7 2.5 12 2.5 12s3.4 6 9.5 6c1.3 0 2.4-.3 3.4-.8"
+                    />
                     <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
                   </svg>
                 </button>
@@ -126,7 +131,8 @@
     </main>
 
     <script>
-      const API_BASE = "http://localhost:5000/api";
+      const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+      const API_BASE = isLocal ? "http://localhost:5000/api" : "/api";
       const TOKEN_KEY = "medanExploreAdminToken";
 
       if (localStorage.getItem(TOKEN_KEY)) {
@@ -145,10 +151,7 @@
         const showPassword = passwordInput.type === "password";
         passwordInput.type = showPassword ? "text" : "password";
         passwordToggle.setAttribute("aria-pressed", String(showPassword));
-        passwordToggle.setAttribute(
-          "aria-label",
-          showPassword ? "Sembunyikan password" : "Tampilkan password",
-        );
+        passwordToggle.setAttribute("aria-label", showPassword ? "Sembunyikan password" : "Tampilkan password");
         passwordEye.classList.toggle("hidden", showPassword);
         passwordEyeOff.classList.toggle("hidden", !showPassword);
       });
@@ -181,10 +184,7 @@
           localStorage.setItem(TOKEN_KEY, result.token);
           window.location.assign("./dashboard.html");
         } catch (error) {
-          errorBox.textContent =
-            error instanceof TypeError
-              ? "Tidak dapat terhubung ke server admin."
-              : error.message;
+          errorBox.textContent = error instanceof TypeError ? "Tidak dapat terhubung ke server admin." : error.message;
           errorBox.classList.remove("hidden");
         } finally {
           submitButton.disabled = false;
